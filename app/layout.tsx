@@ -1,6 +1,8 @@
+//import "./globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { AuthProvider } from "@/context/AuthContext";
+import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,15 +21,32 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
-        {children}
+        <Toaster
+          position="top-right"
+          reverseOrder={false}
+          toastOptions={{
+            // Industrial styling to match your gray/white theme
+            className: "text-sm font-medium",
+            success: {
+              duration: 3000,
+              iconTheme: { primary: "#10b981", secondary: "#fff" },
+            },
+            error: {
+              duration: 4000,
+              iconTheme: { primary: "#ef4444", secondary: "#fff" },
+            },
+          }}
+        />
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
